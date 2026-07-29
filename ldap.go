@@ -40,7 +40,7 @@ func (x *LdapImpl) Authenticate(identity, password string) error {
 	}
 	err = con.Bind(identity, password)
 	if err != nil {
-		if strings.Index(err.Error(), "Invalid Credentials") != 0 {
+		if strings.Index(err.Error(), "Invalid Credentials") == 0 {
 			return ErrInvalidCredentials
 		} else {
 			return err
