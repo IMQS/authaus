@@ -2,6 +2,11 @@
 
 ## Current
 
+* feat : Add OAuth and MSAAD client secret expiry monitoring with configurable check interval and notification threshold
+* feat : Add client secret expiry notification callback support
+* feat : Add Entra password credential expiry retrieval for MSAAD with `ClientSecretKeyID` disambiguation when multiple credentials exist
+* test : Add coverage for expiry notification behavior, defaults, and MSAAD retrieved-expiry precedence
+
 ## v1.3.10
 * fix : Specify account select on redirect (allows user account switch and re-login) (ASG-5631)
 

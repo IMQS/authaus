@@ -77,7 +77,9 @@ Full populated config:
 		"ClientID": "your client UUID",
 		"ClientSecret": "your secret",
 		"ClientSecretKeyID": "optional password credential key UUID",
-		"ClientSecretExpiryDate": "2024-12-31T23:59:59Z"
+		"ClientSecretExpiryDate": "2024-12-31T23:59:59Z",
+		"SecretExpiryNotificationDays": 14,
+		"SecretExpiryCheckIntervalHours": 1
 	},
 	"SessionDB": {
 		"MaxActiveSessions": 0,

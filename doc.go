@@ -257,6 +257,53 @@ email address and name, we retain the OAuth token, and so we maintain the abilit
 other API calls on behalf of that user. This hasn't proven necessary yet, but it seems like
 a reasonable bit of future-proofing.
 
+Client Secret Expiry Monitoring
+
+Authaus can monitor OAuth and MSAAD client secret expiry dates and notify your application
+before secrets expire.
+
+For OAuth providers and MSAAD, you can configure:
+
+	* ClientSecretExpiryDate (RFC3339 timestamp)
+	* SecretExpiryNotificationDays (default 14)
+	* SecretExpiryCheckIntervalHours (default 1)
+
+Notifications are delivered through a callback:
+
+	ClientSecretExpiryNotificationCallback func(providerName string, daysUntilExpiry int, expiryDate time.Time)
+
+Behavior:
+
+	* If no callback is configured, no notification is emitted.
+	* If no expiry date is available, no notification is emitted.
+	* Notifications are emitted when expiry falls within the configured threshold and is still in the future.
+
+Configuration example:
+
+	"OAuth": {
+		"Providers": {
+			"myProvider": {
+				"Type": "msaad",
+				"ClientID": "your-client-id",
+				"ClientSecret": "your-secret",
+				"ClientSecretExpiryDate": "2024-12-31T23:59:59Z"
+			}
+		},
+		"SecretExpiryNotificationDays": 14,
+		"SecretExpiryCheckIntervalHours": 1
+	}
+
+Usage example:
+
+	notificationCallback := func(providerName string, daysUntilExpiry int, expiryDate time.Time) {
+		fmt.Printf("WARNING: Provider %q client secret expires in %d days (on %s)\n", providerName, daysUntilExpiry, expiryDate.Format(time.RFC3339))
+	}
+	config.OAuth.SecretExpiryNotificationCallback = notificationCallback
+
+MSAAD also attempts to retrieve secret expiry from Entra application metadata. If more than
+one password credential exists, configure ClientSecretKeyID to disambiguate which credential
+expiry should be monitored.
+
 Testing
 
 See the guidelines at the top of all_test.go for testing instructions.
